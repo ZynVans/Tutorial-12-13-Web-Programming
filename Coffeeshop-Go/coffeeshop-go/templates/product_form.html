@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{if .Edit}}Edit Product{{else}}Add Product{{end}}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/app.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    {{template "navbar" .User}}
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    {{if .Edit}}
+                    <div class="card-header bg-warning text-dark"><h5 class="mb-0">Edit Product Data</h5></div>
+                    {{else}}
+                    <div class="card-header bg-success text-white"><h5 class="mb-0">Add New Product</h5></div>
+                    {{end}}
+                    <div class="card-body">
+                        {{if .Error}}<div class="alert alert-danger">{{.Error}}</div>{{end}}
+                        <form method="POST" action="{{if .Edit}}/edit?id={{.Product.ID}}{{else}}/create{{end}}">
+                            <input type="hidden" name="csrf" value="{{.User.CSRF}}">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Product Name</label>
+                                <input type="text" class="form-control" id="name" name="name" value="{{.Product.Name}}" maxlength="100" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="price" class="form-label">Price</label>
+                                <input type="number" step="0.01" min="0" class="form-control" id="price" name="price" value="{{.Product.Price}}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="category_id" class="form-label">Category</label>
+                                <select class="form-select" id="category_id" name="category_id" required>
+                                    <option value="" disabled {{if eq .Product.CategoryID 0}}selected{{end}}>Select Category...</option>
+                                    {{range .Categories}}
+                                    <option value="{{.ID}}" {{if eq .ID $.Product.CategoryID}}selected{{end}}>{{.Name}}</option>
+                                    {{end}}
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label for="url_image" class="form-label">Image URL Link</label>
+                                <input type="url" class="form-control" id="url_image" name="url_image" value="{{.Product.URLImage}}" placeholder="https://example.com/image.jpg" maxlength="255" required>
+                            </div>
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a href="/" class="btn btn-secondary">Cancel</a>
+                                {{if .Edit}}
+                                <button type="submit" class="btn btn-warning">Update Data</button>
+                                {{else}}
+                                <button type="submit" class="btn btn-success">Save Product</button>
+                                {{end}}
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

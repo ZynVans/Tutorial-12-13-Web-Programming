@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Demo</title>
+    <meta name="csrf-token" content="{{.User.CSRF}}">
+    <meta name="user-role" content="{{.User.Role}}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/app.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    {{template "navbar" .User}}
+    <div class="container mt-4">
+        <div id="message" class="alert d-none"></div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-white"><h5 class="mb-0">Add via API</h5></div>
+                    <div class="card-body">
+                        <form id="addForm">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="price" class="form-label">Price</label>
+                                <input type="number" step="0.01" min="0" class="form-control" id="price" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="url_image" class="form-label">Image URL</label>
+                                <input type="url" class="form-control" id="url_image" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="category" class="form-label">Category</label>
+                                <select class="form-select" id="category" required></select>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-success">POST /api/products</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white"><h5 class="mb-0">GET /api/products</h5></div>
+                    <div class="card-body">
+                        <table class="table table-bordered table-striped align-middle mb-0">
+                            <thead class="table-dark">
+                                <tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th></th></tr>
+                            </thead>
+                            <tbody id="rows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/static/api.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
